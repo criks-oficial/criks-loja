@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>CRIKS – Chips de Banana</title>
+<meta name="claude:search" content="Loja online da CRIKS, marca de chips de banana em vários sabores como natural e picante. O cliente escolhe sabor, tamanho e quantidade, monta o carrinho e envia a encomenda por WhatsApp. Inclui painel de administração com estatísticas e gestão de encomendas. Estilo minimalista amarelo, pensado para telemóvel.">
+<meta name="description" content="CRIKS – chips de banana. Escolha o sabor e o tamanho e encomende por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd21f">
+<style>
+:root{--bg:#faf7ea;--fg:#17140a;--y:#ffd21f;--card:#fff;--line:#e9e2bf;--mut:#6d6742;--red:#d62828;--gr:#17a34a;--bl:#2563eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--fg:#fff7d1;--card:#212121;--line:#3a3520;--mut:#b9b283;--red:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#141414;--fg:#fff7d1;--card:#212121;--line:#3a3520;--mut:#b9b283;--red:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header{background:var(--y);color:#17140a;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:10;box-shadow:0 1px 0 #0002}
+.logo{font:800 30px/1 "Arial Rounded MT Bold","Nunito","Trebuchet MS",system-ui,sans-serif;letter-spacing:-1px;color:#17140a;text-decoration:none}
+.hero{background:var(--y);color:#17140a;padding:6px 16px 34px;border-radius:0 0 28px 28px}
+.hero h1{font-size:clamp(30px,8vw,48px);line-height:1.05;margin:0 0 6px}
+.hero p{margin:0;max-width:42ch}
+main{max-width:880px;margin:0 auto;padding:22px 16px 100px}
+h2{margin:0 0 10px;font-size:22px}
+button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;transition:transform .12s,filter .12s;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;background:none;text-decoration:none}
+button:active,a.btn:active{transform:scale(.95)}button:hover,a.btn:hover{filter:brightness(.96)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.b{background:var(--y);color:#17140a;box-shadow:0 2px 0 #0003}
+.d{background:#17140a;color:var(--y)}
+.g{background:var(--gr);color:#fff;box-shadow:0 2px 0 #0003}
+.o{border:2px solid var(--line);color:var(--fg)}
+.r{background:#d628281a;color:var(--red)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+#cb{position:relative;width:46px;height:46px;padding:0;border-radius:50%}
+.bdg{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;min-width:20px;height:20px;border-radius:10px;font-size:12px;display:grid;place-items:center;padding:0 5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph{aspect-ratio:4/3;border-radius:12px;background:var(--y);display:grid;place-items:center;color:#17140a;font-weight:800;font-size:34px;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .off{position:absolute;inset:0;background:#0009;color:#fff;display:grid;place-items:center;font-size:16px}
+.card h3{margin:0;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);border-radius:20px;padding:5px 13px;font-size:14px}
+.chip.on{background:#17140a;color:var(--y);border-color:#17140a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price{font-weight:800;font-size:21px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.ovl{position:fixed;inset:0;background:#0008;display:none;z-index:30}.ovl.on{display:block}
+.pnl{position:absolute;right:0;top:0;bottom:0;width:min(450px,100%);background:var(--bg);overflow:auto;padding:18px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+input,textarea,select{width:100%;padding:11px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;margin:4px 0 4px}
+input[type=checkbox]{width:20px;height:20px;margin:0}
+label{font-size:14px;color:var(--mut);display:block;margin-top:10px}
+.bad{border-color:var(--red)!important}.em{color:var(--red);font-size:13px;min-height:18px;margin:0}
+.ln{display:grid;grid-template-columns:56px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.th{width:56px;height:56px;border-radius:10px;background:var(--y);display:grid;place-items:center;font-weight:800;color:#17140a;overflow:hidden;font-size:13px}
+.th img{width:100%;height:100%;object-fit:cover}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.tot{font-size:22px;font-weight:800;display:flex;justify-content:space-between;margin:10px 0 0;padding-top:10px;border-top:2px solid var(--line)}
+.send{background:var(--card);border:2px solid var(--gr);border-radius:16px;padding:14px;margin-top:16px}
+.send p{margin:0 0 10px}
+.info{background:#ffd21f22;border:1px dashed var(--line);border-radius:10px;padding:9px 11px;font-size:13px;margin-top:6px;white-space:pre-line}
+.fab{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;z-index:15;padding:15px;font-size:17px;display:none;justify-content:space-between;box-shadow:0 6px 18px #0004}
+.hid{display:none!important}
+.adm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.note{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.tabs button{white-space:nowrap;border:2px solid var(--line)}.tabs button.on{background:#17140a;color:var(--y);border-color:#17140a}
+.st{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.st div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.st b{display:block;font-size:20px}.st span{font-size:13px;color:var(--mut)}
+.tag{font-size:12px;padding:2px 10px;border-radius:12px;background:var(--y);color:#17140a;font-weight:700;text-transform:capitalize}.tag.entregue{background:var(--gr);color:#fff}.tag.cancelada{background:#fee2e2;color:#991b1b}
+.filters{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:12px}
+@media(min-width:600px){.filters{grid-template-columns:2fr 1fr 1fr}}
+.toast{position:fixed;top:calc(68px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#17140a;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:700;z-index:80}
+.busy{pointer-events:none;opacity:.85}.busy::after{content:"";width:16px;height:16px;border:3px solid #fff6;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.busy::after{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="logo">Criks</a>
+  <button id="cb" class="d" aria-label="Abrir carrinho">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+    <span class="bdg hid" id="bd">0</span>
+  </button>
+</header>
+
+<div id="shop">
+  <section class="hero">
+    <h1>Chips de banana.</h1>
+    <p>Escolha o sabor, o tamanho e envie a encomenda por WhatsApp.</p>
+  </section>
+  <main>
+    <div id="status" class="note">A ligar à loja CRIKS...</div>
+    <div class="grid" id="grid"></div>
+    <p class="note" style="margin-top:30px"><a href="#admin" style="color:inherit">Administração</a></p>
+  </main>
+</div>
+
+<div id="admin" class="hid">
+  <main>
+    <div class="row"><h2>Administração</h2><button class="o" id="out">Sair</button></div>
+    <div id="alogin" class="adm" style="max-width:420px">
+      <label for="aemail">Email do administrador</label>
+      <input id="aemail" type="email" autocomplete="email" placeholder="admin@criks.co.mz">
+      <label for="pw">Palavra-passe</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <p class="em" id="pe"></p>
+      <button class="d" id="lg" style="margin-top:8px">Entrar</button>
+    </div>
+    <div id="apanel" class="hid">
+      <div class="tabs" id="tabs"></div>
+      <div id="ad"></div>
+    </div>
+  </main>
+</div>
+
+<button class="fab b" id="fab"><span id="fn"></span><span id="ft"></span></button>
+
+<div class="ovl" id="ov">
+  <div class="pnl">
+    <div class="row"><h2>O seu carrinho</h2><button class="o" id="cl">Fechar</button></div>
+    <div id="lines"></div>
+    <div id="fm">
+      <h2 style="font-size:18px;margin-top:18px">Entrega e pagamento</h2>
+      <label for="dtype">Tipo de pedido</label>
+      <select id="dtype">
+        <option value="entrega">Entrega ao domicílio</option>
+        <option value="levantamento">Levantamento</option>
+      </select>
+      <div id="zone-wrap">
+        <label for="zone">Bairro / zona</label>
+        <select id="zone"></select>
+        <label for="ad2">Endereço e ponto de referência *</label>
+        <input id="ad2" placeholder="Rua, casa, referência">
+        <p class="em" id="e3"></p>
+      </div>
+      <div id="pickup-info" class="info hid"></div>
+
+      <label for="paym">Método de pagamento</label>
+      <select id="paym"></select>
+      <div id="pay-info" class="info hid"></div>
+
+      <h2 style="font-size:18px;margin-top:18px">Os seus dados</h2>
+      <label for="nm">Nome *</label><input id="nm" autocomplete="name"><p class="em" id="e1"></p>
+      <label for="ph">Telefone *</label><input id="ph" type="tel" autocomplete="tel"><p class="em" id="e2"></p>
+      <label for="ob">Observações (opcional)</label><textarea id="ob" rows="2"></textarea>
+
+      <div class="box">
+        <div class="row"><span>Subtotal</span><span id="sub"></span></div>
+        <div class="row"><span>Taxa de entrega</span><span id="dfee"></span></div>
+        <div class="tot"><span>Total</span><span id="tt"></span></div>
+      </div>
+
+      <p class="em" id="e-gen"></p>
+      <div class="send">
+        <p><b>Confirmação e WhatsApp</b><br>Regista a encomenda no sistema e gera o envio para o WhatsApp oficial da CRIKS.</p>
+        <button class="g" id="send" style="width:100%;padding:15px;font-size:17px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1.5 4.5A9 9 0 0 1 21 12z"/></svg>
+          <span id="sl">Confirmar e enviar por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="done" class="hid send">
+      <p><b>Encomenda registada</b><br>Código: <span id="ocode"></span></p>
+      <div id="osum" class="box" style="font-size:14px"></div>
+      <a id="wa-btn" target="_blank" rel="noopener" class="g btn" style="width:100%;padding:14px;margin-bottom:8px">Abrir WhatsApp da CRIKS</a>
+      <button class="b" id="dc" style="width:100%">Voltar à loja</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hid"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, collection, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCVYKTBPWoltkYVnLFtjBemWJ3vPdvcf6Y",
+  authDomain: "criks-loja.firebaseapp.com",
+  projectId: "criks-loja",
+  storageBucket: "criks-loja.firebasestorage.app",
+  messagingSenderId: "412888950955",
+  appId: "1:412888950955:web:0c8fbb75e7b662280cefee"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = s => document.querySelector(s);
+const DEF = {
+  wa: "258840000000",
+  pickupEnabled: true,
+  pickupInfo: "Configure o local e horário de levantamento em Entregas.",
+  paymentMethods: [
+    { id: "dinheiro", name: "Dinheiro na entrega", on: true, info: "Pagamento no ato da entrega ou levantamento." },
+    { id: "transferencia", name: "Transferência / Pagamento móvel", on: false, info: "Configure os seus dados de pagamento em Entregas." }
+  ],
+  zones: [{ id: 1, name: "Confirmar zona no WhatsApp", fee: 0 }],
+  flavors: [{ id: 1, name: "Natural", on: true }, { id: 2, name: "Picante", on: true }],
+  sizes: [
+    { id: 1, w: "50 g", price: 35, img: "", on: true },
+    { id: 2, w: "100 g", price: 65, img: "", on: true },
+    { id: 3, w: "250 g", price: 150, img: "", on: true }
+  ]
+};
+
+const STATUS = {
+  pendente: "Pendente",
+  confirmada: "Confirmada",
+  preparacao: "Em preparação",
+  enviada: "Enviada",
+  entregue: "Entregue",
+  cancelada: "Cancelada"
+};
+
+let D = structuredClone(DEF), orders = [], cart = JSON.parse(localStorage.getItem("criks_cart") || "{}"), sel = {}, tab = "resumo", user = null, unsubOrders = null, busy = false;
+let fQ = "", fS = "todos", fD = "";
+
+const mt = n => `${Number(n || 0).toFixed(0)} MT`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.remove("hid"); clearTimeout(window._t); window._t = setTimeout(() => t.classList.add("hid"), 2500); };
+const saveCart = () => localStorage.setItem("criks_cart", JSON.stringify(cart));
+const fl = () => (D.flavors || []).filter(f => f.on);
+const sz = id => (D.sizes || []).find(x => String(x.id) === String(id));
+const fo = id => (D.flavors || []).find(x => String(x.id) === String(id));
+
+onSnapshot(doc(db, "config", "store"), snap => {
+  if (snap.exists()) D = { ...DEF, ...snap.data() };
+  $("#status").classList.add("hid");
+  shop(); fillOptions(); cartUI();
+  if (user && location.hash === "#admin") adm();
+}, err => {
+  console.error(err);
+  $("#status").textContent = "Falha ao carregar dados do Firestore. Verifique as regras de leitura.";
+});
+
+function shop() {
+  $("#grid").innerHTML = (D.sizes || []).map(p => {
+    const s = sel[p.id] = sel[p.id] || { f: fl()[0]?.id || 0, q: 1 };
+    if (!fl().some(f => String(f.id) === String(s.f))) s.f = fl()[0]?.id || 0;
+    const ok = p.on && s.f;
+    return `<div class="card">
+      <div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="Chips de banana ${esc(p.w)}">` : esc(p.w)}${!p.on ? `<div class="off">Esgotado</div>` : ""}</div>
+      <h3>Chips de banana ${esc(p.w)}</h3>
+      <div class="chips">${fl().map(f => `<button class="chip ${String(f.id) === String(s.f) ? "on" : ""}" data-f="${p.id},${f.id}">${esc(f.name)}</button>`).join("")}</div>
+      <div class="row"><span class="price">${mt(p.price)}</span><div class="qty"><button data-s="${p.id}" data-d="-1" aria-label="Menos">−</button><span>${s.q}</span><button data-s="${p.id}" data-d="1" aria-label="Mais">+</button></div></div>
+      <button class="b" data-a="${p.id}" ${ok ? "" : "disabled"}>${ok ? "Adicionar ao carrinho" : "Esgotado"}</button>
+    </div>`;
+  }).join("");
+}
+
+function fillOptions() {
+  const po = $("#dtype").querySelector('option[value="levantamento"]');
+  if (po) po.disabled = !D.pickupEnabled;
+  if (!D.pickupEnabled && $("#dtype").value === "levantamento") $("#dtype").value = "entrega";
+
+  const z = $("#zone"), cz = z.value;
+  z.innerHTML = (D.zones || []).map(x => `<option value="${esc(x.id)}">${esc(x.name)} (${x.fee ? mt(x.fee) : "A confirmar"})</option>`).join("");
+  if (cz && [...z.options].some(o => o.value === cz)) z.value = cz;
+
+  const p = $("#paym"), cp = p.value;
+  const active = (D.paymentMethods || []).filter(m => m.on);
+  p.innerHTML = active.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
+  if (cp && [...p.options].some(o => o.value === cp)) p.value = cp;
+  syncCheckout();
+}
+
+const curZone = () => (D.zones || []).find(x => String(x.id) === String($("#zone").value)) || { name: "", fee: 0 };
+const curPay = () => (D.paymentMethods || []).find(m => m.id === $("#paym").value) || null;
+const lines = () => Object.entries(cart).map(([k, q]) => { const [a, b] = k.split("|"), p = sz(a), f = fo(b); return p && f && p.on && f.on ? { k, q, p, f } : null; }).filter(Boolean);
+const sub = () => lines().reduce((t, l) => t + l.q * l.p.price, 0);
+const fee = () => $("#dtype").value === "entrega" ? Number(curZone().fee || 0) : 0;
+const tot = () => sub() + fee();
+const cnt = () => lines().reduce((t, l) => t + l.q, 0);
+
+function syncCheckout() {
+  const del = $("#dtype").value === "entrega";
+  $("#zone-wrap").classList.toggle("hid", !del);
+  $("#pickup-info").classList.toggle("hid", del);
+  $("#pickup-info").textContent = D.pickupInfo || "";
+  const pm = curPay();
+  $("#pay-info").classList.toggle("hid", !(pm && pm.info));
+  if (pm && pm.info) $("#pay-info").textContent = pm.info;
+  $("#sub").textContent = mt(sub());
+  $("#dfee").textContent = del ? mt(fee()) : "0 MT";
+  $("#tt").textContent = mt(tot());
+}
+
+function cartUI() {
+  const n = cnt(), L = lines();
+  $("#bd").textContent = n; $("#bd").classList.toggle("hid", !n);
+  $("#fab").style.display = (n && location.hash !== "#admin") ? "flex" : "none";
+  $("#fn").textContent = `Ver carrinho (${n})`; $("#ft").textContent = mt(tot());
+  $("#lines").innerHTML = L.length ? L.map(l => `<div class="ln">
+    <div class="th">${l.p.img ? `<img src="${esc(l.p.img)}" alt="">` : esc(l.p.w)}</div>
+    <div><b>${esc(l.p.w)} · ${esc(l.f.name)}</b><br><span class="note">${mt(l.p.price)} cada</span>
+      <div class="qty" style="margin-top:6px"><button data-c="${l.k}" data-d="-1" aria-label="Menos">−</button><span>${l.q}</span><button data-c="${l.k}" data-d="1" aria-label="Mais">+</button></div>
+    </div>
+    <div style="text-align:right"><b>${mt(l.q * l.p.price)}</b><br><button class="r" style="padding:4px 10px;font-size:13px;margin-top:6px" data-r="${l.k}">Remover</button></div>
+  </div>`).join("") : "<p>O carrinho está vazio. Escolha um sabor e um tamanho para começar.</p>";
+  $("#fm").classList.toggle("hid", !L.length);
+  syncCheckout();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return; const d = t.dataset;
+  if (d.f) { const [a, b] = d.f.split(","); sel[a].f = b; shop(); }
+  if (d.s) { const s = sel[d.s]; s.q = Math.max(1, s.q + +d.d); shop(); }
+  if (d.a) { const s = sel[d.a], k = d.a + "|" + s.f; cart[k] = (cart[k] || 0) + s.q; s.q = 1; saveCart(); shop(); cartUI(); toast("Adicionado ao carrinho"); }
+  if (d.c) { cart[d.c] += +d.d; if (cart[d.c] < 1) delete cart[d.c]; saveCart(); cartUI(); }
+  if (d.r) { delete cart[d.r]; saveCart(); cartUI(); }
+  if (d.act) adminAct(t);
+});
+
+$("#dtype").onchange = $("#zone").onchange = $("#paym").onchange = syncCheckout;
+$("#cb").onclick = $("#fab").onclick = () => { $("#done").classList.add("hid"); $("#ov").classList.add("on"); cartUI(); };
+$("#cl").onclick = $("#dc").onclick = () => $("#ov").classList.remove("on");
+
+$("#send").onclick = async () => {
+  if (busy) return;
+  const L = lines(); if (!L.length) return;
+  const nm = $("#nm").value.trim(), ph = $("#ph").value.trim(), del = $("#dtype").value === "entrega", addr = $("#ad2").value.trim(), obs = $("#ob").value.trim();
+  let ok = true;
+  $("#nm").classList.toggle("bad", !nm); $("#e1").textContent = nm ? "" : "Escreva o seu nome."; if (!nm) ok = false;
+  const okp = ph.replace(/\D/g, "").length >= 7;
+  $("#ph").classList.toggle("bad", !okp); $("#e2").textContent = okp ? "" : "Escreva um número de telefone válido."; if (!okp) ok = false;
+  if (del) { $("#ad2").classList.toggle("bad", !addr); $("#e3").textContent = addr ? "" : "Indique o endereço ou ponto de referência."; if (!addr) ok = false; }
+  if (!ok) return;
+
+  busy = true; const b = $("#send"); b.classList.add("busy"); b.disabled = true; $("#sl").textContent = "A registar..."; $("#e-gen").textContent = "";
+  const code = "CRK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const z = del ? curZone() : { name: "Levantamento", fee: 0 };
+  const pm = curPay();
+  const sVal = sub(), fVal = fee(), tVal = sVal + fVal;
+  const order = {
+    code, createdAt: serverTimestamp(), dateStr: new Date().toLocaleString("pt-PT"), status: "pendente",
+    name: nm, phone: ph, deliveryType: del ? "entrega" : "levantamento", zone: z.name, addr: del ? addr : "", obs,
+    paymentMethod: pm ? pm.name : "Não especificado", subtotal: sVal, deliveryFee: fVal, total: tVal,
+    items: L.map(l => ({ label: `${l.p.w} ${l.f.name}`, qty: l.q, price: l.p.price }))
+  };
+
+  try {
+    await addDoc(collection(db, "orders"), order);
+    const msg = `Olá CRIKS! Encomenda *${code}*:\n\n` +
+      order.items.map(i => `• ${i.qty} × Chips de banana ${i.label} = ${mt(i.qty * i.price)}`).join("\n") +
+      `\n\nSubtotal: ${mt(sVal)}\n` + (del ? `Entrega (${z.name}): ${mt(fVal)}\n` : "Levantamento\n") +
+      `*Total: ${mt(tVal)}*\nPagamento: ${order.paymentMethod}\n\nNome: ${nm}\nTelefone: ${ph}` +
+      (del ? `\nEndereço: ${addr}` : "") + (obs ? `\nObs.: ${obs}` : "");
+    $("#ocode").textContent = code;
+    $("#osum").innerHTML = order.items.map(i => `<div class="row"><span>${i.qty} × ${esc(i.label)}</span><b>${mt(i.qty * i.price)}</b></div>`).join("") +
+      `<div class="tot" style="font-size:18px"><span>Total</span><span>${mt(tVal)}</span></div>`;
+    $("#wa-btn").href = `https://wa.me/${String(D.wa).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
+    cart = {}; saveCart(); ["nm", "ph", "ad2", "ob"].forEach(i => $("#" + i).value = "");
+    cartUI(); $("#fm").classList.add("hid"); $("#lines").innerHTML = ""; $("#done").classList.remove("hid");
+  } catch (err) {
+    console.error(err);
+    $("#e-gen").textContent = "Erro ao registar encomenda. Tente novamente.";
+  } finally {
+    busy = false; b.classList.remove("busy"); b.disabled = false; $("#sl").textContent = "Confirmar e enviar por WhatsApp";
+  }
+};
+
+onAuthStateChanged(auth, u => {
+  user = u;
+  $("#alogin").classList.toggle("hid", !!u);
+  $("#apanel").classList.toggle("hid", !u);
+  if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+  if (u) {
+    unsubOrders = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
+      orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (location.hash === "#admin") adm();
+    });
+  }
+  route();
+});
+
+$("#lg").onclick = async () => {
+  $("#pe").textContent = "";
+  try { await signInWithEmailAndPassword(auth, $("#aemail").value.trim(), $("#pw").value); $("#pw").value = ""; }
+  catch (e) { $("#pe").textContent = "Credenciais inválidas."; }
+};
+$("#out").onclick = async () => { await signOut(auth); location.hash = ""; };
+function route() {
+  const a = location.hash === "#admin";
+  $("#shop").classList.toggle("hid", a); $("#admin").classList.toggle("hid", !a); $("#cb").classList.toggle("hid", a);
+  $("#fab").style.display = (!a && cnt()) ? "flex" : "none";
+  if (a && user) adm();
+}
+addEventListener("hashchange", route);
+
+const TABS = [["resumo", "Resumo"], ["enc", "Encomendas"], ["prod", "Tamanhos"], ["sab", "Sabores"], ["ent", "Entregas"], ["def", "Definições"]];
+function stats() {
+  const valid = orders.filter(o => o.status !== "cancelada");
+  const rev = orders.filter(o => o.status === "entregue").reduce((a, o) => a + Number(o.total || 0), 0);
+  const q = {}; valid.forEach(o => (o.items || []).forEach(i => { q[i.label] = (q[i.label] || 0) + i.qty; }));
+  const e = Object.entries(q).sort((a, b) => b[1] - a[1]);
+  const c = {}; valid.forEach(o => { const k = String(o.phone || "").replace(/\D/g, ""); if (!k) return; c[k] = c[k] || { n: o.name, t: 0 }; c[k].t++; });
+  const top = Object.values(c).sort((a, b) => b.t - a.t)[0];
+  return { rev, pend: orders.filter(o => o.status === "pendente").length, ent: orders.filter(o => o.status === "entregue").length, best: e[0], top };
+}
+function adm() {
+  $("#tabs").innerHTML = TABS.map(t => `<button class="${tab === t[0] ? "on" : ""}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join("");
+  let h = "";
+  if (tab === "resumo") {
+    const s = stats();
+    h = `<div class="st"><div><b>${orders.length}</b><span>Recebidas</span></div><div><b>${s.pend}</b><span>Pendentes</span></div><div><b>${s.ent}</b><span>Entregues</span></div><div><b>${mt(s.rev)}</b><span>Faturamento entregue</span></div><div><b>${s.best ? esc(s.best[0]) : "—"}</b><span>Mais vendido</span></div><div><b>${s.top ? esc(s.top.n) : "—"}</b><span>Melhor cliente</span></div></div>`;
+  }
+  if (tab === "enc") {
+    const list = orders.filter(o => (!fQ || String(o.name).toLowerCase().includes(fQ.toLowerCase()) || String(o.phone).includes(fQ) || String(o.code || "").toLowerCase().includes(fQ.toLowerCase())) && (fS === "todos" || o.status === fS) && (!fD || String(o.dateStr || "").includes(fD.split("-").reverse().join("/"))));
+    h = `<div class="filters"><input id="fq" placeholder="Nome, telefone ou código" value="${esc(fQ)}"><select id="fs"><option value="todos">Todos</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${fS === k ? "selected" : ""}>${v}</option>`).join("")}</select><input id="fd" type="date" value="${esc(fD)}"></div>` +
+      (list.length ? list.map(o => `<div class="adm"><div class="row"><b>${esc(o.code || "")} · ${esc(o.name)} · ${mt(o.total)}</b><span class="tag ${esc(o.status)}">${STATUS[o.status] || o.status}</span></div>
+        <p class="note">${esc(o.dateStr)} · ${esc(o.phone)} · ${esc(o.paymentMethod || "")}</p>
+        <p style="margin:6px 0">${(o.items || []).map(i => `${i.qty} × ${esc(i.label)}`).join("<br>")}</p>
+        <p class="note">${o.deliveryType === "entrega" ? "Entrega" : "Levantamento"}: ${esc(o.zone || "")} ${esc(o.addr || "")}</p>
+        ${o.obs ? `<p class="note">Obs.: ${esc(o.obs)}</p>` : ""}
+        <div class="row" style="margin-top:8px;justify-content:flex-start">
+          <select data-st="${o.id}" style="width:auto;margin:0;padding:8px">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${o.status === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+          <a class="o btn" style="padding:8px 12px" target="_blank" href="https://wa.me/${String(o.phone).replace(/\D/g, "")}">Contactar</a>
+          <button class="r" style="padding:8px 12px" data-act="delo" data-v="${o.id}">Eliminar</button>
+        </div></div>`).join("") : "<p>Sem encomendas.</p>");
+  }
+  if (tab === "prod") {
+    h = (D.sizes || []).map((p, i) => `<div class="adm"><label>Peso</label><input data-arr="sizes" data-i="${i}" data-k="w" value="${esc(p.w)}"><label>Preço (MT)</label><input type="number" min="0" data-arr="sizes" data-i="${i}" data-k="price" value="${p.price}"><label>Foto</label><input type="file" accept="image/*" data-file="${i}"><label class="row" style="justify-content:flex-start"><input type="checkbox" data-arr="sizes" data-i="${i}" data-k="on" ${p.on ? "checked" : ""}> Disponível</label><button class="r" data-act="dels" data-v="${i}">Eliminar</button></div>`).join("") + `<div class="row"><button class="o" data-act="adds">Adicionar tamanho</button><button class="d" data-act="save">Guardar</button></div>`;
+  }
+  if (tab === "sab") {
+    h = (D.flavors || []).map((f, i) => `<div class="adm"><label>Nome</label><input data-arr="flavors" data-i="${i}" data-k="name" value="${esc(f.name)}"><label class="row" style="justify-content:flex-start"><input type="checkbox" data-arr="flavors" data-i="${i}" data-k="on" ${f.on ? "checked" : ""}> Disponível</label><button class="r" data-act="delf" data-v="${i}">Eliminar</button></div>`).join("") + `<div class="row"><button class="o" data-act="addf">Adicionar sabor</button><button class="d" data-act="save">Guardar</button></div>`;
+  }
+  if (tab === "ent") {
+    h = `<div class="adm"><b>Bairros e taxas</b>${(D.zones || []).map((z, i) => `<div class="row" style="margin-top:6px;flex-wrap:nowrap"><input data-arr="zones" data-i="${i}" data-k="name" value="${esc(z.name)}"><input type="number" min="0" style="width:105px" data-arr="zones" data-i="${i}" data-k="fee" value="${z.fee}"><button class="r" data-act="delz" data-v="${i}">✕</button></div>`).join("")}<button class="o" data-act="addz" style="margin-top:8px">Adicionar bairro</button></div>
+      <div class="adm"><label class="row" style="justify-content:flex-start"><input type="checkbox" data-cfg="pickupEnabled" ${D.pickupEnabled ? "checked" : ""}> Permitir levantamento</label><label>Local e horário</label><textarea rows="2" data-cfg="pickupInfo">${esc(D.pickupInfo || "")}</textarea></div>
+      <div class="adm"><b>Pagamentos</b>${(D.paymentMethods || []).map((m, i) => `<div style="margin-top:8px"><label class="row" style="justify-content:flex-start"><input type="checkbox" data-arr="paymentMethods" data-i="${i}" data-k="on" ${m.on ? "checked" : ""}> ${esc(m.name)}</label><input data-arr="paymentMethods" data-i="${i}" data-k="name" value="${esc(m.name)}"><textarea rows="2" data-arr="paymentMethods" data-i="${i}" data-k="info">${esc(m.info || "")}</textarea></div>`).join("")}</div>
+      <button class="d" data-act="save">Guardar</button>`;
+  }
+  if (tab === "def") {
+    h = `<div class="adm"><label>WhatsApp oficial (com indicativo)</label><input data-cfg="wa" value="${esc(D.wa)}"><button class="d" data-act="save" style="margin-top:8px">Guardar</button></div>
+      <div class="adm"><b>Cópia de segurança</b><p class="note">Exportar configurações e encomendas em JSON.</p><button class="o" data-act="exp">Descarregar backup</button></div>`;
+  }
+  $("#ad").innerHTML = h;
+  if ($("#fq")) $("#fq").oninput = e => { fQ = e.target.value; adm(); };
+  if ($("#fs")) $("#fs").onchange = e => { fS = e.target.value; adm(); };
+  if ($("#fd")) $("#fd").onchange = e => { fD = e.target.value; adm(); };
+}
+
+$("#ad").addEventListener("change", async e => {
+  const x = e.target, d = x.dataset;
+  if (d.st) { await updateDoc(doc(db, "orders", d.st), { status: x.value }); toast("Estado atualizado"); return; }
+  if (d.file !== undefined) {
+    const f = x.files[0]; if (!f) return;
+    const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = 600 / Math.max(im.width, 600), c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); D.sizes[d.file].img = c.toDataURL("image/jpeg", .7); toast("Foto carregada — clique em Guardar"); }; im.src = r.result; }; r.readAsDataURL(f); return;
+  }
+  if (d.cfg) D[d.cfg] = x.type === "checkbox" ? x.checked : x.value;
+  if (d.arr) D[d.arr][d.i][d.k] = x.type === "checkbox" ? x.checked : (d.k === "price" || d.k === "fee") ? Math.max(0, +x.value || 0) : x.value;
+});
+
+async function adminAct(t) {
+  const a = t.dataset.act, v = t.dataset.v;
+  if (a === "tab") { tab = v; adm(); }
+  if (a === "save") { await setDoc(doc(db, "config", "store"), D); toast("Guardado na nuvem"); }
+  if (a === "adds") { D.sizes.push({ id: Date.now(), w: "Novo", price: 0, img: "", on: true }); adm(); }
+  if (a === "dels") { D.sizes.splice(+v, 1); adm(); }
+  if (a === "addf") { D.flavors.push({ id: Date.now(), name: "Novo sabor", on: true }); adm(); }
+  if (a === "delf") { D.flavors.splice(+v, 1); adm(); }
+  if (a === "addz") { D.zones.push({ id: Date.now(), name: "Novo bairro", fee: 0 }); adm(); }
+  if (a === "delz") { D.zones.splice(+v, 1); adm(); }
+  if (a === "delo") { if (t.dataset.arm !== "1") { t.dataset.arm = "1"; t.textContent = "Confirmar"; return; } await deleteDoc(doc(db, "orders", v)); toast("Encomenda eliminada"); }
+  if (a === "exp") { const b = new Blob([JSON.stringify({ config: D, orders }, null, 2)], { type: "application/json" }); const el = document.createElement("a"); el.href = URL.createObjectURL(b); el.download = "criks-backup.json"; el.click(); }
+}
+</script>
+</body>
+</html>
