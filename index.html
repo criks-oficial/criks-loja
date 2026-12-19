@@ -6,6 +6,8 @@
 <meta name="description" content="CRIKS – chips de banana. Escolha o sabor e o tamanho e encomende por WhatsApp.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFC900">
+<meta property="og:title" content="CRIKS – Chips de Banana"><meta property="og:description" content="Escolha o sabor e o tamanho e encomende por WhatsApp."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFC900'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='800' text-anchor='middle' font-family='Arial' fill='%23292929'%3EC%3C/text%3E%3C/svg%3E">
 <style>
 /* ===== Identidade visual ===== */
 :root{--y:#FFC900;--cream:#FFF9E5;--soft:#FFE99A;--w:#fff;--fg:#292929;--mut:#7a7355;--line:#f0e4b5;--red:#e11d2e;--gr:#16a34a;--sh:0 4px 16px rgba(41,41,41,.08)}
@@ -62,11 +64,47 @@ nav button{flex:1;border-radius:0;padding:12px 0;flex-direction:column;gap:2px;f
 .tag{font-size:12px;padding:2px 10px;border-radius:12px;background:var(--soft);font-weight:700;display:inline-block;margin:0 4px 4px 0}.tag.confirmada,.tag.entregue{background:var(--gr);color:#fff}.tag.cancelada{background:#fee2e2;color:#991b1b}
 .filters{display:grid;gap:8px;grid-template-columns:2fr 1fr;margin-bottom:12px}
 .toast{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:700;z-index:80}
+
+/* ===== Acabamento profissional ===== */
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{box-shadow:0 1px 0 #0001,0 6px 20px #ffc90055;padding:12px max(16px,calc((100% - 880px)/2))}
+.logo{display:flex;flex-direction:column;gap:2px;font:900 26px/1 "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;letter-spacing:1px;color:var(--fg);text-decoration:none}
+.logo small{font:600 10px/1 system-ui,sans-serif;letter-spacing:2.5px;text-transform:uppercase;opacity:.7}
+.hero{background:linear-gradient(160deg,#FFD21F 0%,#FFC900 55%,#FFB800 100%);padding:18px max(16px,calc((100% - 880px)/2)) 30px;border-radius:0 0 36px 36px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:#fff3;pointer-events:none}
+.kick{display:inline-block;background:var(--fg);color:var(--y);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.hero h1{font-size:clamp(34px,9vw,54px);letter-spacing:-1.5px;margin:0 0 10px}
+.hero p{font-size:19px;font-weight:600;opacity:.9;margin:0}
+.how{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;list-style:none;padding:0;position:relative;z-index:1}
+.how li{background:#fff9;backdrop-filter:blur(6px);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.how b{background:var(--fg);color:var(--y);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+main{padding-bottom:120px}
+#status{background:var(--w);display:inline-block;padding:6px 14px;border-radius:99px;margin-bottom:12px;animation:pl 1.2s infinite alternate}
+@keyframes pl{to{opacity:.4}}
+.sec{margin:6px 0 14px}.sec h2{font-size:24px;letter-spacing:-.5px;margin:0}.sec p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.card{border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(41,41,41,.14)}
+.ph{background:linear-gradient(145deg,var(--cream),var(--soft));border:0;color:var(--fg);opacity:1}
+.ph img{background:var(--w)}
+.card h3{letter-spacing:-.3px}
+.price{background:var(--cream);padding:2px 12px;border-radius:12px}
+.card .b{width:100%;padding:13px;font-size:15px}
+.chip{font-weight:600;transition:background .15s,border-color .15s}
+.pnl{border-radius:24px 0 0 24px;animation:sl .25s ease-out;box-shadow:-10px 0 40px #0003}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.ovl{backdrop-filter:blur(3px)}
+.send .g.btn,#send{border-radius:16px}
+.toast{top:auto;bottom:calc(140px + env(safe-area-inset-bottom,0px));box-shadow:0 8px 24px #0004}
+.ft{text-align:center;padding:28px 16px 120px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);max-width:880px;margin:0 auto}
+.ft b{color:var(--fg);letter-spacing:1px}.ft a{color:var(--fg);font-weight:700}
+@media(min-width:700px){.fab{left:auto;right:24px;margin:0;bottom:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-  <a href="#" class="logo" style="color:inherit;text-decoration:none">Criks</a>
+  <a href="#" class="logo" aria-label="CRIKS – início">CRIKS<small>chips de banana</small></a>
   <!-- Carrinho: número vermelho que aumenta a cada produto -->
   <button id="cb" aria-label="Abrir carrinho">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
@@ -75,8 +113,9 @@ nav button{flex:1;border-radius:0;padding:12px 0;flex-direction:column;gap:2px;f
 </header>
 
 <div id="shop">
-  <section class="hero"><h1>Chips de banana.</h1><p>Escolha o sabor, o tamanho e envie a encomenda por WhatsApp.</p></section>
-  <main><div id="status" class="note">A ligar à loja...</div><div class="grid" id="grid"></div></main>
+  <section class="hero"><p>Escolha o sabor e o tamanho e envie a encomenda por WhatsApp.</p></section>
+  <main><div class="sec"><h2>Os nossos tamanhos</h2><p>Escolha o sabor em cada produto.</p></div><div id="status" class="note">A ligar à loja...</div><div class="grid" id="grid"></div></main>
+  <footer class="ft"><b>CRIKS</b> · Chips de Banana<br>Dúvidas? <a href="https://wa.me/258874747362" target="_blank" rel="noopener noreferrer">Fale connosco no WhatsApp</a></footer>
 </div>
 
 <div id="admin" class="hid"><main>
@@ -96,7 +135,7 @@ nav button{flex:1;border-radius:0;padding:12px 0;flex-direction:column;gap:2px;f
   <button id="n-adm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Admin</button>
 </nav>
 
-<div class="ovl" id="ov"><div class="pnl">
+<div class="ovl" id="ov"><div class="pnl" role="dialog" aria-modal="true" aria-label="Carrinho">
   <div class="row"><h2>O seu carrinho</h2><button class="o" id="cl">Fechar</button></div>
   <div id="lines"></div>
   <div id="fm">
@@ -122,7 +161,7 @@ nav button{flex:1;border-radius:0;padding:12px 0;flex-direction:column;gap:2px;f
     <button class="o" id="dc" style="width:100%">Voltar à loja</button>
   </div>
 </div></div>
-<div id="toast" class="toast hid"></div>
+<div id="toast" class="toast hid" role="status" aria-live="polite"></div>
 
 <script type="module">
 /*
@@ -214,7 +253,7 @@ function cartUI() {
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return; const d = t.dataset;
   if (d.f) { const [a, b] = d.f.split(","); sel[a].f = b; shop(); }
-  if (d.s) { const s = sel[d.s]; s.q = Math.max(1, s.q + +d.d); shop(); }
+  if (d.s && sel[d.s]) { const s = sel[d.s]; s.q = Math.max(1, s.q + +d.d); shop(); }
   if (d.a) { const s = sel[d.a], k = d.a + "|" + s.f; cart[k] = (cart[k] || 0) + s.q; s.q = 1; saveCart(); shop(); cartUI(); toast("Adicionado ao carrinho"); }
   if (d.c) { cart[d.c] += +d.d; if (cart[d.c] < 1) delete cart[d.c]; saveCart(); cartUI(); }
   if (d.r) { delete cart[d.r]; saveCart(); cartUI(); }
@@ -301,28 +340,29 @@ function stats() {
   const e = Object.entries(q).sort((a, b) => b[1] - a[1]);
   const c = {}; val.forEach(o => { const k = intl(o.phone); if (!k) return; c[k] = c[k] || { n: o.name, t: 0 }; c[k].t++; });
   return { rev: orders.filter(o => o.status === "entregue").reduce((a, o) => a + Number(o.total || 0), 0),
-    pend: orders.filter(o => o.status === "registada").length, ent: orders.filter(o => o.status === "entregue").length,
+    ent: orders.filter(o => o.status === "entregue").length,
     best: e[0], worst: e.length > 1 ? e[e.length - 1] : null, top: Object.values(c).sort((a, b) => b.t - a.t)[0] };
 }
 function adm() {
   $("#tabs").innerHTML = TABS.map(t => `<button class="${tab === t[0] ? "on" : ""}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join("");
   let h = "";
   if (tab === "resumo") { const s = stats();
-    h = `<div class="st"><div><b>${orders.length}</b><span>Encomendas</span></div><div><b>${s.pend}</b><span>Por confirmar</span></div><div><b>${s.ent}</b><span>Entregues</span></div><div><b>${mt(s.rev)}</b><span>Vendas (entregues)</span></div><div><b>${s.best ? esc(s.best[0]) : "—"}</b><span>Mais vendido</span></div><div><b>${s.worst ? esc(s.worst[0]) : "—"}</b><span>Menos vendido</span></div><div><b>${s.top ? esc(s.top.n) : "—"}</b><span>Melhor cliente</span></div></div>`; }
+    h = `<div class="st"><div><b>${orders.length}</b><span>Encomendas</span></div><div><b>${s.ent}</b><span>Entregues</span></div><div><b>${mt(s.rev)}</b><span>Vendas (entregues)</span></div><div><b>${s.best ? esc(s.best[0]) : "—"}</b><span>Mais vendido</span></div><div><b>${s.worst ? esc(s.worst[0]) : "—"}</b><span>Menos vendido</span></div><div><b>${s.top ? esc(s.top.n) : "—"}</b><span>Melhor cliente</span></div></div>`; }
   if (tab === "enc") {
     const q = fQ.toLowerCase();
     const list = orders.filter(o => (!q || String(o.name).toLowerCase().includes(q) || String(o.phone).includes(fQ) || String(o.code || "").toLowerCase().includes(q)) && (fS === "todos" || o.status === fS));
     h = `<div class="filters"><input id="fq" placeholder="Nome, telefone ou código" value="${esc(fQ)}"><select id="fs"><option value="todos">Todos</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${fS === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>` +
       (list.length ? list.map(o => `<div class="adm"><b>${esc(o.code)} · ${esc(o.name)} · ${mt(o.total)}</b><br>
-        <span class="tag">Encomenda registada</span>${o.msgEnviada ? `<span class="tag">Mensagem enviada pelo cliente</span>` : ""}<span class="tag ${esc(o.status)}">${o.status === "confirmada" ? "Confirmada pela administração" : STATUS[o.status] || esc(o.status)}</span>
+        <span class="tag">Encomenda registada</span>${o.msgEnviada ? `<span class="tag">Mensagem enviada pelo cliente</span>` : ""}<span class="tag ${esc(o.status)}">${o.status === "confirmada" ? "Confirmada pela administração" : o.status === "entregue" ? "Encomenda entregue" : o.status === "cancelada" ? "Encomenda cancelada" : STATUS[o.status] || esc(o.status)}</span>
         <p class="note">${esc(o.dateStr)} · ${esc(o.phone)}</p>
         <p style="margin:6px 0">${(o.items || []).map(i => `${i.qty} × ${esc(i.size)} ${esc(i.flavor)}`).join("<br>")}${o.fee ? `<br>Entrega: ${mt(o.fee)}` : ""}</p>
         <p class="note">${esc(o.bairro || "")}</p>
-        <div class="row" style="justify-content:flex-start;margin-top:8px">
-          <button class="g" style="padding:8px 12px" data-act="st" data-v="${o.id}" data-s="confirmada">Confirmar</button>
-          <button class="b" style="padding:8px 12px" data-act="st" data-v="${o.id}" data-s="entregue">Entregue</button>
+        ${o.status === "entregue" || o.status === "cancelada" ? `<div class="row" style="justify-content:flex-start;margin-top:8px">
+          <button class="r" style="padding:8px 12px" data-act="delo" data-v="${o.id}">Eliminar pedido</button></div>` : `<div class="row" style="justify-content:flex-start;margin-top:8px">
+          <button class="b" style="padding:8px 12px" data-act="st" data-v="${o.id}" data-status="entregue">Entregue</button>
           <a class="o btn" style="padding:8px 12px" target="_blank" rel="noopener noreferrer" href="https://wa.me/${intl(o.phone)}">Contactar</a>
-          <button class="r" style="padding:8px 12px" data-act="delo" data-v="${o.id}">Eliminar</button></div></div>`).join("") : "<p>Sem encomendas.</p>");
+          <button class="o" style="padding:8px 12px" data-act="can" data-v="${o.id}">Cancelar pedido</button>
+          <button class="r" style="padding:8px 12px" data-act="delo" data-v="${o.id}">Eliminar</button></div>`}</div>`).join("") : "<p>Sem encomendas.</p>");
   }
   if (tab === "prod") h = (D.sizes || []).map((p, i) => `<div class="adm"><label>Peso</label><input data-arr="sizes" data-i="${i}" data-k="w" value="${esc(p.w)}"><label>Preço (MT)</label><input type="number" min="0" data-arr="sizes" data-i="${i}" data-k="price" value="${p.price}"><label>Foto</label><input type="file" accept="image/*" data-file="${i}"><label class="row" style="justify-content:flex-start"><input type="checkbox" data-arr="sizes" data-i="${i}" data-k="on" ${p.on ? "checked" : ""}> Disponível</label><button class="r" data-act="dels" data-v="${i}">Eliminar</button></div>`).join("") + `<div class="row"><button class="o" data-act="adds">Adicionar tamanho</button><button class="d" data-act="save">Guardar</button></div>`;
   if (tab === "sab") h = (D.flavors || []).map((f, i) => `<div class="adm"><label>Nome</label><input data-arr="flavors" data-i="${i}" data-k="name" value="${esc(f.name)}"><label class="row" style="justify-content:flex-start"><input type="checkbox" data-arr="flavors" data-i="${i}" data-k="on" ${f.on ? "checked" : ""}> Disponível</label><button class="r" data-act="delf" data-v="${i}">Eliminar</button></div>`).join("") + `<div class="row"><button class="o" data-act="addf">Adicionar sabor</button><button class="d" data-act="save">Guardar</button></div>`;
@@ -346,7 +386,8 @@ async function adminAct(t) {
   try {
     if (a === "tab") { tab = v; adm(); }
     if (a === "save") { await setDoc(doc(db, "config", "store"), D); toast("Guardado na nuvem"); }
-    if (a === "st") { await updateDoc(doc(db, "orders", v), { status: t.dataset.s }); toast("Estado atualizado"); }
+    if (a === "st") { await updateDoc(doc(db, "orders", v), { status: t.dataset.status }); toast("Estado atualizado"); }
+    if (a === "can" && confirm("Cancelar este pedido?")) { await updateDoc(doc(db, "orders", v), { status: "cancelada" }); toast("Pedido cancelado"); }
     if (a === "adds") { D.sizes.push({ id: Date.now(), w: "Novo", price: 0, img: "", on: true }); adm(); }
     if (a === "dels") { D.sizes.splice(+v, 1); adm(); }
     if (a === "addf") { D.flavors.push({ id: Date.now(), name: "Novo sabor", on: true }); adm(); }
@@ -355,6 +396,8 @@ async function adminAct(t) {
     if (a === "exp") { const u = URL.createObjectURL(new Blob([JSON.stringify({ config: D, orders }, null, 2)], { type: "application/json" })), l = document.createElement("a"); l.href = u; l.download = "criks-backup.json"; l.click(); URL.revokeObjectURL(u); }
   } catch (e) { console.error(e); toast("Erro: verifique a sessão e as regras do Firestore"); }
 }
+$("#ov").onclick = e => { if (e.target.id === "ov") $("#ov").classList.remove("on"); };
+addEventListener("keydown", e => { if (e.key === "Escape") $("#ov").classList.remove("on"); });
 shop(); cartUI(); route();
 </script>
 </body>
